@@ -1,0 +1,19 @@
+export type JobItem = {
+  id: number;
+  title: string;
+  badgeLetters: string;
+  company: string;
+  relevanceScore: number;
+  daysAgo: string;
+};
+
+export type JobItemExpanded = JobItem & {
+  description: string;
+  qualifications: string[];
+  reviews: string[];
+  duration: string;
+  location: string;
+  salary: string;
+  coverImgURL: string;
+  companyURL: string;
+};
