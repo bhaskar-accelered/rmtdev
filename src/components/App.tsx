@@ -13,12 +13,15 @@ import SortingControls from "./SortingControls";
 import JobList from "./JobList";
 import PaginationControls from "./PaginationControls";
 import { useDebounce, useJobItems } from "../lib/hooks";
+import { Toaster } from "react-hot-toast";
 
 function App() {
   const [searchText, setSearchText] = useState("");
   const debouncedsearchText = useDebounce(searchText, 500);
-  const { isLoading, totalNumberOfResults, jobItemsSliced } =
-    useJobItems(debouncedsearchText);
+  const { isLoading, jobItems } = useJobItems(debouncedsearchText);
+
+  const totalNumberOfResults = jobItems?.length || 0;
+  const jobItemsSliced = jobItems?.slice(0, 7) || [];
 
   return (
     <>
@@ -45,6 +48,8 @@ function App() {
       </Container>
 
       <Footer />
+
+      <Toaster position="top-center" />
     </>
   );
 }
