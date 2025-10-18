@@ -1,9 +1,9 @@
-import { useActiveId, useJobItemExpanded } from "../lib/hooks";
+import { useActiveIdContext, useJobItemExpanded } from "../lib/hooks";
 import BookmarkIcon from "./BookmarkIcon";
 import Spinner from "./Spinner";
 
 export default function JobItemContent() {
-  const activeId = useActiveId();
+  const { activeId } = useActiveIdContext();
   const [isLoading, jobItemExpanded] = useJobItemExpanded(activeId);
 
   if (isLoading) return <LoadingJobContent />;
@@ -31,7 +31,7 @@ export default function JobItemContent() {
             <div className="job-info__below-badge">
               <time className="job-info__time">{jobItemExpanded.daysAgo}d</time>
 
-              <BookmarkIcon />
+              <BookmarkIcon id={jobItemExpanded.id} />
             </div>
           </div>
 
@@ -123,7 +123,7 @@ function LoadingJobContent() {
   return (
     <section className="job-details">
       <div>
-        <Spinner />;
+        <Spinner />
       </div>
     </section>
   );

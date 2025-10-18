@@ -4,7 +4,7 @@ export type JobItem = {
   badgeLetters: string;
   company: string;
   relevanceScore: number;
-  daysAgo: string;
+  daysAgo: number;
 };
 
 export type JobItemExpanded = JobItem & {
@@ -17,3 +17,7 @@ export type JobItemExpanded = JobItem & {
   coverImgURL: string;
   companyURL: string;
 };
+
+export type SortBy = "relevant" | "recent";
+
+export type PageDirection = "next" | "previous";

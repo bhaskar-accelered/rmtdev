@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Background from "./Background";
 import Container from "./Container";
 import Footer from "./Footer";
@@ -10,19 +9,10 @@ import Sidebar, { SidebarTop } from "./Sidebar";
 import JobItemContent from "./JobItemContent";
 import ResultsCount from "./ResultsCount";
 import SortingControls from "./SortingControls";
-import JobList from "./JobList";
 import PaginationControls from "./PaginationControls";
-import { useDebounce, useJobItems } from "../lib/hooks";
 import { Toaster } from "react-hot-toast";
-
+import JobListSearch from "./JobListSearch";
 function App() {
-  const [searchText, setSearchText] = useState("");
-  const debouncedsearchText = useDebounce(searchText, 500);
-  const { isLoading, jobItems } = useJobItems(debouncedsearchText);
-
-  const totalNumberOfResults = jobItems?.length || 0;
-  const jobItemsSliced = jobItems?.slice(0, 7) || [];
-
   return (
     <>
       <Background />
@@ -32,16 +22,16 @@ function App() {
           <Logo />
           <BookmarksButton />
         </HeaderTop>
-        <SearchForm searchText={searchText} setSearchText={setSearchText} />
+        <SearchForm />
       </Header>
 
       <Container>
         <Sidebar>
           <SidebarTop>
-            <ResultsCount totalNumberOfResults={totalNumberOfResults} />
+            <ResultsCount />
             <SortingControls />
           </SidebarTop>
-          <JobList isLoading={isLoading} jobItems={jobItemsSliced} />
+          <JobListSearch />
           <PaginationControls />
         </Sidebar>
         <JobItemContent />
